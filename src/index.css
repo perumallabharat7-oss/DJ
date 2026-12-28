@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0b0d10;
+    color: #e5e9ef;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Custom hardware scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #101318;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b313a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4654;
+}
+
+/* Subtle anodized aluminum deck surface */
+.dj-panel {
+  background: linear-gradient(180deg, #171b21 0%, #12151a 100%);
+  border: 1px solid #262c35;
+}
+
+.dj-recess {
+  background: #0d1014;
+  border: 1px solid #222730;
+}
+
+.dj-btn {
+  background: linear-gradient(180deg, #252b34 0%, #1a1f26 100%);
+  border: 1px solid #323945;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.dj-btn:hover {
+  background: linear-gradient(180deg, #2e3540 0%, #20262f 100%);
+  border-color: #414b5b;
+}
+
+.dj-btn:active {
+  transform: translateY(1px);
+}
+
+.dj-btn-blue-active {
+  background: linear-gradient(180deg, #1c7fe8 0%, #0d5bb5 100%);
+  border-color: #54a9ff;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(41, 151, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.dj-btn-red-active {
+  background: linear-gradient(180deg, #e0343e 0%, #aa1922 100%);
+  border-color: #ff6b74;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.dj-btn-amber-active {
+  background: linear-gradient(180deg, #d97706 0%, #a15204 100%);
+  border-color: #fbbf24;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dj-btn-emerald-active {
+  background: linear-gradient(180deg, #16a34a 0%, #0f7634 100%);
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Custom horizontal crossfader styling */
+input[type="range"].dj-crossfader {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: #0a0c0f;
+  border: 1px solid #2a313c;
+  cursor: pointer;
+}
+input[type="range"].dj-crossfader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 36px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3c434e 0%, #d5dce6 45%, #8994a5 50%, #d5dce6 55%, #3c434e 100%);
+  border: 1px solid #16191f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  cursor: ew-resize;
+}
+input[type="range"].dj-crossfader::-moz-range-thumb {
+  width: 22px;
+  height: 36px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3c434e 0%, #d5dce6 45%, #8994a5 50%, #d5dce6 55%, #3c434e 100%);
+  border: 1px solid #16191f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  cursor: ew-resize;
+}
+
+/* Hardware vertical fader wrapper uses rotated range or pointer-based custom fader */
+input[type="range"].dj-mini-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #0b0d11;
+  border: 1px solid #262d38;
+  cursor: pointer;
+}
+input[type="range"].dj-mini-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d5dce6;
+  border: 1px solid #11151b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+input[type="range"].dj-mini-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d5dce6;
+  border: 1px solid #11151b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}

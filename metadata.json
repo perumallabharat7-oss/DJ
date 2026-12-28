@@ -1,0 +1,6 @@
+{
+  "name": "DeckPulse Pro",
+  "description": "Dual-deck professional DJ mixing workstation with real-time Web Audio API playback, scrolling waveforms, jog wheel scratching, 3-band EQ, stems isolation, FX sampler, and music library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
